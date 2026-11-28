@@ -7,10 +7,16 @@
   <meta name="description" content="MP Freight Carrier (MPFC) — Trusted pan-India transport contractor with 20+ years of experience. Heavy-duty 12 & 14-tyre lorries, specialized paper roll lifting, and FTL operations.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@600&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body class="theme-red">
+  <!-- Interactive Split-Flap Dispatch Board Splash Screen -->
+  <div id="mpfc-splash" role="status" aria-label="Madhya Pradesh Freight Carrier. Loading, then dispatched.">
+    <div class="sp-board" id="sp-board" aria-hidden="true"></div>
+    <button class="sp-skip" id="sp-skip" type="button">Skip &rarr;</button>
+  </div>
+
   <!-- Precision Cursor -->
   <div id="customCursor" class="custom-cursor">
     <span class="cursor-text" id="cursorText"></span>

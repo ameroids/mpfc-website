@@ -1,3 +1,133 @@
+/* ----------------------------------------------------
+   AIRPORT/FREIGHT TERMINAL SPLASH DISPATCH BOARD
+---------------------------------------------------- */
+html.sp-lock, html.sp-lock body {
+  overflow: hidden !important;
+}
+
+#mpfc-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.6s ease, visibility 0.6s;
+  padding: 16px;
+}
+
+#mpfc-splash.hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* the dispatch board */
+.sp-board {
+  --c: min(40px, calc((100vw - 48px) / 15.8));
+  background: #0f131a;
+  padding: calc(var(--c) * 0.7);
+  border-radius: 12px;
+  border-bottom: 5px solid #d8141f;
+  box-shadow: 0 30px 60px -20px rgba(15, 19, 26, 0.45), 0 0 30px rgba(216, 20, 31, 0.15);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--c) * 0.28);
+  animation: sp-rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+@keyframes sp-rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+.sp-row {
+  display: flex;
+  justify-content: center;
+  gap: calc(var(--c) * 0.1);
+}
+
+.sp-cell {
+  position: relative;
+  width: var(--c);
+  height: calc(var(--c) * 1.5);
+  border-radius: calc(var(--c) * 0.1);
+  background: linear-gradient(#232a35 0 50%, #1a2029 50% 100%);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  font: 600 calc(var(--c) * 1.12) / 1 'Barlow Condensed', 'Arial Narrow', Impact, sans-serif;
+  color: #f3f4f6;
+  transition: color 0.4s;
+  user-select: none;
+}
+
+.sp-cell::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  margin-top: -1px;
+  background: #07090d;
+}
+
+.sp-cell span {
+  display: block;
+  transform-origin: 50% 50%;
+}
+
+.sp-row.go .sp-cell {
+  color: #ff434d; /* final status turns glowing red */
+  text-shadow: 0 0 10px rgba(255, 67, 77, 0.4);
+}
+
+.sp-skip {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  background: rgba(15, 19, 26, 0.06);
+  border: 1px solid rgba(15, 19, 26, 0.15);
+  border-radius: 20px;
+  color: #666;
+  font: 600 13px 'JetBrains Mono', monospace;
+  cursor: pointer;
+  padding: 8px 16px;
+  transition: all 0.2s ease;
+  letter-spacing: 0.05em;
+}
+
+.sp-skip:hover, .sp-skip:focus-visible {
+  color: #ffffff;
+  background: #d8141f;
+  border-color: #d8141f;
+  outline: none;
+  box-shadow: 0 4px 12px rgba(216, 20, 31, 0.35);
+}
+
+@media (max-width: 480px) {
+  .sp-board {
+    --c: calc((100vw - 36px) / 16);
+    padding: calc(var(--c) * 0.6) calc(var(--c) * 0.4);
+    border-radius: 8px;
+  }
+  .sp-skip {
+    right: 14px;
+    bottom: 14px;
+    font-size: 11px;
+    padding: 6px 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sp-board { animation: none; }
+  #mpfc-splash { transition-duration: 0.01s; }
+}
+
 :root {
   --u: 1px;
   --edge-px: 0px;

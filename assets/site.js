@@ -1,3 +1,107 @@
+// ---------------------------------------------------------------------------
+// 0. Airport / Freight Split-Flap Dispatch Board Splash Controller
+// ---------------------------------------------------------------------------
+(function(){
+  const el = document.getElementById('mpfc-splash'), root = document.documentElement;
+  if (!el) return;
+  root.classList.add('sp-lock');
+
+  const COLS = 15, CH = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
+        ROWS  = ['MADHYA PRADESH', 'FREIGHT CARRIER', 'LOADING CARGO'],
+        FINAL = 'DISPATCHED',
+        reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function pad(s){
+    const n = COLS - s.length, l = Math.floor(n / 2);
+    return Array(l + 1).join(' ') + s + Array(n - l + 1).join(' ');
+  }
+
+  const board = document.getElementById('sp-board'), grid = [], rowEls = [];
+  if (!board) return;
+  
+  ROWS.forEach(function(){
+    const r = document.createElement('div');
+    r.className = 'sp-row';
+    const cells = [];
+    for(let i = 0; i < COLS; i++){
+      const c = document.createElement('div');
+      c.className = 'sp-cell';
+      c.appendChild(document.createElement('span'));
+      r.appendChild(c);
+      cells.push(c);
+    }
+    board.appendChild(r);
+    grid.push(cells);
+    rowEls.push(r);
+  });
+
+  function put(c, ch){ c.firstChild.textContent = ch === ' ' ? '' : ch; }
+  function flap(c){
+    if(c.firstChild.animate) {
+      c.firstChild.animate([{transform:'scaleY(.1)'},{transform:'scaleY(1)'}], {duration:80, easing:'ease-out'});
+    }
+  }
+
+  // flip one cell through a few random letters, then land on the target
+  function flip(c, target, delay, steps){
+    setTimeout(function(){
+      let i = 0;
+      (function step(){
+        const last = i >= steps;
+        put(c, last ? target : CH.charAt(Math.floor(Math.random() * 26)));
+        flap(c);
+        i++;
+        if(!last) setTimeout(step, 80);
+      })();
+    }, delay);
+  }
+
+  function show(rowIndex, text, baseDelay){
+    const t = pad(text), cells = grid[rowIndex];
+    for(let i = 0; i < COLS; i++){
+      const cur = cells[i].firstChild.textContent || ' ';
+      if(cur === t.charAt(i)) continue;
+      flip(cells[i], t.charAt(i), baseDelay + i * 38, 4 + (i * 3) % 5);
+    }
+  }
+
+  let closed = false, loaded = document.readyState === 'complete';
+  window.addEventListener('load', function(){ loaded = true; });
+
+  function close(){
+    if(closed) return;
+    closed = true;
+    el.classList.add('hide');
+    root.classList.remove('sp-lock');
+    setTimeout(function(){ el.remove(); }, 700);
+  }
+  function closeWhenLoaded(){
+    if(loaded) close();
+    else setTimeout(closeWhenLoaded, 100);
+  }
+
+  if(reduce){
+    ROWS.forEach(function(r, i){
+      const t = pad(i === 2 ? FINAL : r);
+      for(let k = 0; k < COLS; k++) put(grid[i][k], t.charAt(k));
+    });
+    rowEls[2].classList.add('go');
+    setTimeout(closeWhenLoaded, 900);
+  } else {
+    show(0, ROWS[0], 400);                       // title rows flip in
+    show(1, ROWS[1], 700);
+    show(2, ROWS[2], 1000);                      // "LOADING CARGO"
+    setTimeout(function(){
+      show(2, FINAL, 0);
+      rowEls[2].classList.add('go');
+    }, 2400);                                    // becomes "DISPATCHED"
+    setTimeout(closeWhenLoaded, 3500);
+  }
+
+  const skipBtn = document.getElementById('sp-skip');
+  if (skipBtn) skipBtn.addEventListener('click', close);
+})();
+
 const C = window.MPFC_CONFIG;
 
 // 1. Config bindings
